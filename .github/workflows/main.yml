@@ -11,7 +11,7 @@ jobs:
       with: { gradle-version: '8.9' }
     - name: Generate Android App
       run: |
-        gradle init --type basic --dsl groovy --project-name Maydan --no-incubating
+        gradle init --type basic --dsl groovy --project-name Maydan --no-incubating --overwrite
         mkdir -p app/src/main/java/com/sharkia/maydan app/src/main/res/drawable app/src/main/assets
         cp maydan.html app/src/main/assets/maydan.html
         echo 'include ":app"' > settings.gradle
