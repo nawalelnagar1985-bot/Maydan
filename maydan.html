@@ -1,117 +1,26 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<link rel="stylesheet" href="https://unpkg.com"/>
-<script src="https://unpkg.com"></script>
-<style>
-  :root { --bg:#121513; --card:#1b201d; --green:#0b3b24; --gold:#d4af37; --border:#2d3530; }
-  * { box-sizing:border-box; font-family:system-ui,-apple-system,sans-serif; }
-  body { margin:0; background:var(--bg); color:#f3f4f6; padding-bottom:30px; }
-  .header { background:linear-gradient(180deg,#092c1b,#0d3b25); padding:14px; border-bottom:2px solid var(--gold); position:sticky; top:0; z-index:1000; }
-  .h-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
-  .logo-box { width:42px; height:42px; background:#072416; border:2px solid var(--gold); border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--gold); font-weight:900; font-size:20px; }
-  .h-title { font-size:18px; font-weight:900; color:#fff; display:flex; align-items:center; gap:6px; }
-  .badge { background:#991b1b; color:#fff; font-size:11px; padding:2px 8px; border-radius:12px; }
-  .tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; background:#071f13; padding:5px; border-radius:12px; border:1px solid #1f4d36; }
-  .tab { padding:10px; border-radius:8px; border:none; font-weight:800; font-size:13px; color:#d1d5db; background:transparent; display:flex; align-items:center; justify-content:center; gap:6px; }
-  .tab.active { background:#854d0e; color:#fff; border:1px solid var(--gold); }
-  .pill { background:#15803d; color:#fff; padding:2px 7px; border-radius:10px; font-size:11px; }
-  .wrap { padding:12px; max-width:600px; margin:auto; }
-  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:14px; }
-  .btn-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px; }
-  .btn { padding:11px; border-radius:10px; border:1px solid #374151; font-weight:800; font-size:12px; color:#fff; background:#262c28; }
-  .btn-g { background:#0f4c2e; border-color:#22c55e; }
-  .btn-y { background:#78350f; border-color:var(--gold); color:#fef3c7; }
-  .btn-r { background:#451a1a; border-color:#ef4444; color:#fca5a5; }
-  .btn-sub { width:100%; padding:14px; background:#0f5132; border:1px solid #34d399; font-size:15px; margin-top:12px; }
-  #map { height:300px; width:100%; border-radius:10px; border:1px solid var(--gold); }
-  .hint { background:#092c1b; color:#fde047; font-size:11px; padding:6px; border-radius:8px; margin-top:8px; text-align:center; font-weight:700; }
-  .grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
-  .box { background:#141816; border:1px solid #2a322d; border-radius:10px; padding:10px; text-align:center; }
-  .lbl { font-size:11px; color:#9ca3af; }
-  .val { font-size:15px; font-weight:900; color:#34d399; margin-top:4px; }
-  label { display:block; font-size:12px; font-weight:800; color:#e5e7eb; margin:10px 0 5px; }
-  select,input,textarea { width:100%; padding:11px; border-radius:10px; border:1px solid #3f4a43; background:#232925; color:#fff; font-size:14px; font-weight:700; }
-  .kpi { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; }
-  table { width:100%; border-collapse:collapse; margin-top:10px; font-size:12px; }
-  th { background:#092c1b; color:#d1d5db; padding:10px 6px; text-align:right; }
-  td { padding:12px 6px; border-bottom:1px solid #262e29; color:#fff; font-weight:700; }
-  .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:2000; padding:14px; overflow-y:auto; }
-  .m-box { background:#181d1a; border:2px solid var(--gold); border-radius:16px; max-width:520px; margin:20px auto; overflow:hidden; }
-  .hidden { display:none; }
-</style>
-</head>
-<body>
-<div class="header">
-  <div class="h-top">
-    <div>
-      <div class="h-title">تطبيق «ميدان» <span class="badge">نسخة تجريبية</span></div>
-      <div style="font-size:11px;color:#d1d5db">الربط الرقمي بين الديوان العام ومجالس المدن — محافظة الشرقية</div>
-    </div>
-    <div class="logo-box">م</div>
-  </div>
-  <div class="tabs">
-    <button id="tF" class="tab active" onclick="tab('f')">👷 واجهة المشرف الميداني</button>
-    <button id="tO" class="tab" onclick="tab('o')">🏛️ لوحة الديوان العام <span id="cnt" class="pill">4</span></button>
-  </div>
-</div>
-
-<div id="vF" class="wrap">
-  <div class="card">
-    <div style="font-size:16px;font-weight:800">الرفع المساحي الميداني المباشر (GPS / GIS) 🛰️</div>
-    <div style="font-size:12px;color:#9ca3af;margin:6px 0 12px">حدّد نقاط الأرض على الخريطة أو التقط إحداثياتك الحالية؛ يحسب النظام الحدود والأبعاد والمساحة تلقائياً.</div>
-    <div class="btn-row">
-      <button class="btn btn-g" onclick="map.locate({setView:true,maxZoom:18})">🎯 التقاط إحداثياتي الحالية</button>
-      <button class="btn" onclick="sim()">⚡ محاكاة رفع ميداني سريع</button>
-    </div>
-    <div class="btn-row" style="grid-template-columns:1fr 1fr 1fr">
-      <button class="btn btn-g">📐 رسم مضلع</button>
-      <button class="btn btn-y" onclick="togSat()">🛰️ أقمار صناعية</button>
-      <button class="btn btn-r" onclick="clr()">🗑️ مسح</button>
-    </div>
-    <div id="map"></div>
-    <div id="st" class="hint">انقر على الخريطة لتحديد أركان قطعة الأرض (0 نقاط)</div>
-    <div class="grid">
-      <div class="box"><div class="lbl">إحداثي المركز (Lat)</div><div id="vLat" class="val">-</div></div>
-      <div class="box"><div class="lbl">إحداثي المركز (Lng)</div><div id="vLng" class="val">-</div></div>
-      <div class="box"><div class="lbl">المساحة بالمتر المربع</div><div id="vArea" class="val">0 م²</div></div>
-      <div class="box"><div class="lbl">المساحة بالفدان والقيراط</div><div id="vFed" class="val">0 ق / 0 س</div></div>
-    </div>
-    <div class="grid">
-      <div class="box"><div class="lbl">الحد البحري (شمالاً)</div><div id="vN" class="val">-</div></div>
-      <div class="box"><div class="lbl">الحد القبلي (جنوباً)</div><div id="vS" class="val">-</div></div>
-      <div class="box"><div class="lbl">الحد الشرقي</div><div id="vE" class="val">-</div></div>
-      <div class="box"><div class="lbl">الحد الغربي</div><div id="vW" class="val">-</div></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div style="font-size:16px;font-weight:800">📨 بيانات الإرسال للديوان العام</div>
-    <label>مجلس المدينة / المركز التابع له المشرف *</label>
-    <select id="iCity"><option>مجلس مدينة الزقازيق</option><option>مجلس مدينة منيا القمح</option><option>مجلس مدينة بلبيس</option><option>مجلس مدينة فاقوس</option><option>مجلس مدينة أبو حماد</option><option>مجلس مدينة الحسينية</option><option>مجلس مدينة ديرب نجم</option><option>مجلس مدينة ههيا</option></select>
-    <label>الإدارة المختصة بالديوان العام المرسل إليها *</label>
-    <select id="iSys"><option>1. منظومة التصالح في مخالفات البناء</option><option>2. منظومة المتغيرات المكانية</option><option>3. منظومة أملاك الدولة</option><option>4. منظومة الخريطة التفاعلية</option><option>5. منظومة التخطيط العمراني</option></select>
-    <label>اسم المشرف الفني *</label><input id="iEng" value="م. أحمد محمود السيد">
-    <label>رقم الملف / القطعة *</label><input id="iFile" placeholder="مثال: تصالح-418 / حوض 12">
-    <label>وصف الموقع والملاحظات الميدانية</label><textarea id="iNote" rows="2" placeholder="اكتب وصفاً موجزاً لحالة العقار..."></textarea>
-    <label>توثيق بصري من الموقع (اختياري)</label><input type="file" accept="image/*">
-    <button class="btn btn-sub" onclick="sub()">🚀 إرسال فوري للديوان العام</button>
-  </div>
-</div>
-
-<div id="vO" class="wrap hidden">
-  <div class="card" style="border-color:var(--gold)">
-    <div style="color:#fbbf24;font-size:11px;font-weight:800">● غرفة العمليات والربط الرقمي المباشر</div>
-    <div style="font-size:17px;font-weight:900;margin:4px 0">لوحة متابعة الديوان العام — محافظة الشرقية</div>
-    <button class="btn btn-y" style="width:100%;margin-top:8px" onclick="tab('f')">+ تسجيل رفع ميداني جديد</button>
-  </div>
-  <div class="kpi"><div><div class="lbl">إجمالي الرفوعات الميدانية</div><div id="kTot" style="font-size:26px;font-weight:900">4</div><div style="font-size:11px;color:#34d399">↗ مربوطة لحظياً بالمجالس</div></div><div style="font-size:24px">📚</div></div>
-  <div class="kpi"><div><div class="lbl">دقة الإحداثيات والبيانات</div><div style="font-size:26px;font-weight:900">99.8%</div><div style="font-size:11px;color:#34d399">صفر أخطاء إدخال بشري</div></div><div style="font-size:24px">🎯</div></div>
-  <div class="kpi"><div><div class="lbl">متوسط زمن الإرسال للديوان</div><div style="font-size:26px;font-weight:900">&gt; 1 دقيقة</div><div style="font-size:11px;color:#34d399">بدلاً من 5 أيام مراسلات ورقية</div></div><div style="font-size:24px">⚡</div></div>
-  <div class="kpi"><div><div class="lbl">نسبة التحول الرقمي والوفر الورقي</div><div style="font-size:26px;font-weight:900">100%</div><div style="font-size:11px;color:#34d399">بيئة خضراء بلا أوراق</div></div><div style="font-size:24px">🌿</div></div>
-  <div class="card">
-    <label>تصفية حسب الإدارة المختصة:</label>
-    <select id="fSys" onchange="rnd()"><option value="ALL">جميع المنظومات الخمس (الكل)</option><option value="التصالح">1. منظومة التصالح في مخالفات البناء</option><option value="المتغيرات">2. منظومة المتغيرات المكانية</option><option value="أملاك">3. منظومة أملاك الدولة</option><option value="الخريطة">4. منظومة الخريطة التفاعلية</option><option value="التخطيط">5. منظومة التخطيط العمراني</option></select>
-    <label>تصفية حسب مجلس المدينة:</label>
+name: Build Maydan App
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-java@v4
+      with: { java-version: '17', distribution: 'temurin' }
+    - uses: gradle/actions/setup-gradle@v4
+      with: { gradle-version: '8.9' }
+    - name: Generate Android App
+      run: |
+        mkdir -p app/src/main/java/com/sharkia/maydan app/src/main/res/drawable app/src/main/assets
+        cp maydan.html app/src/main/assets/maydan.html
+        printf 'pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }\ndependencyResolutionManagement { repositories { google(); mavenCentral() } }\ninclude ":app"\n' > settings.gradle
+        printf 'plugins { id "com.android.application" version "8.5.0" apply false\n id "org.jetbrains.kotlin.android" version "1.9.24" apply false }\n' > build.gradle
+        printf 'android.useAndroidX=true\norg.gradle.jvmargs=-Xmx2048m\n' > gradle.properties
+        printf 'plugins { id "com.android.application"\n id "org.jetbrains.kotlin.android" }\nandroid { namespace "com.sharkia.maydan"\n compileSdk 34\n defaultConfig { applicationId "com.sharkia.maydan"\n minSdk 24\n targetSdk 34\n versionCode 1\n versionName "1.0" }\n compileOptions { sourceCompatibility JavaVersion.VERSION_17\n targetCompatibility JavaVersion.VERSION_17 }\n kotlinOptions { jvmTarget = "17" } }\ndependencies { implementation "androidx.appcompat:appcompat:1.6.1" }\n' > app/build.gradle
+        echo '<vector xmlns:android="http://android.com" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108"><path android:fillColor="#082E1C" android:pathData="M0,0h108v108h-108z"/><path android:fillColor="#D4AF37" android:pathData="M28,32 L54,20 L80,32 L80,76 L54,88 L28,76 Z"/></vector>' > app/src/main/res/drawable/ic_maydan.xml
+        echo '<vector xmlns:android="http://android.com" android:width="300dp" android:height="300dp" android:viewportWidth="300" android:viewportHeight="300"><path android:fillColor="#180B3B24" android:strokeColor="#400B3B24" android:strokeWidth="3" android:pathData="M145,25 L195,35 L235,65 L255,115 L240,165 L210,210 L175,255 L130,275 L95,250 L75,205 L55,160 L65,110 L95,65 Z"/></vector>' > app/src/main/res/drawable/bg_sharkia.xml
+        printf '<manifest xmlns:android="http://android.com"><uses-permission android:name="android.permission.INTERNET"/><uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/><application android:label="ميدان" android:icon="@drawable/ic_maydan" android:theme="@style/Theme.AppCompat.NoActionBar" android:usesCleartextTraffic="true"><activity android:name=".MainActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity></application></manifest>' > app/src/main/AndroidManifest.xml
+        printf 'package com.sharkia.maydan\nimport android.Manifest;import android.content.Intent;import android.graphics.*;import android.os.*;import android.view.*;import android.webkit.*;import android.widget.*;import androidx.appcompat.app.AppCompatActivity;import androidx.core.app.ActivityCompat\nclass MainActivity:AppCompatActivity(){override fun onCreate(b:Bundle?){super.onCreate(b);val sp=FrameLayout(this).apply{setBackgroundColor(Color.WHITE)};sp.addView(ImageView(this).apply{setImageResource(R.drawable.bg_sharkia);scaleType=ImageView.ScaleType.FIT_CENTER});sp.addView(TextView(this).apply{text="ميدان";textSize=68f;setTypeface(null,Typeface.BOLD);setTextColor(Color.parseColor("#0B3B24"));gravity=Gravity.CENTER});setContentView(sp);ActivityCompat.requestPermissions(this,arrayOf(Manifest.permission.ACCESS_FINE_LOCATION),1);val w=WebView(this).apply{settings.javaScriptEnabled=true;settings.domStorageEnabled=true;settings.setGeolocationEnabled(true);webViewClient=WebViewClient();webChromeClient=object:WebChromeClient(){override fun onGeolocationPermissionsShowPrompt(o:String,c:GeolocationPermissions.Callback){c.invoke(o,true,false)}};addJavascriptInterface(object{@JavascriptInterface fun shareReport(t:String){startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply{type="text/plain";putExtra(Intent.EXTRA_TEXT,t)},"تصدير")) }},"AndroidApp")};w.loadUrl("file:///android_asset/maydan.html");Handler(Looper.getMainLooper()).postDelayed({setContentView(w)},2000)}}' > app/src/main/java/com/sharkia/maydan/MainActivity.kt
+        gradle assembleDebug
+    - uses: actions/upload-artifact@v4
+      with: { name: Maydan-Exact-App, path: "app/build/outputs/apk/debug/app-debug.apk" }
