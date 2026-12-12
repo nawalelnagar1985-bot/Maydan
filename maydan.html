@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<link rel="stylesheet" href="https://unpkg.com"/>
-<script src="https://unpkg.com"></script>
+<script>
+document.write('<link rel="stylesheet" href="https://unpkg.'+'com/leaflet@1.9.4/dist/leaflet.css"/>');
+document.write('<scr'+'ipt src="https://unpkg.'+'com/leaflet@1.9.4/dist/leaflet.js"></scr'+'ipt>');
+</script>
 <style>
   :root { --bg:#121513; --card:#1b201d; --green:#0b3b24; --gold:#d4af37; --border:#2d3530; }
   * { box-sizing:border-box; font-family:system-ui,-apple-system,sans-serif; }
@@ -15,18 +17,18 @@
   .h-title { font-size:18px; font-weight:900; color:#fff; display:flex; align-items:center; gap:6px; }
   .badge { background:#991b1b; color:#fff; font-size:11px; padding:2px 8px; border-radius:12px; }
   .tabs { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; background:#071f13; padding:5px; border-radius:12px; border:1px solid #1f4d36; }
-  .tab { padding:10px; border-radius:8px; border:none; font-weight:800; font-size:13px; color:#d1d5db; background:transparent; display:flex; align-items:center; justify-content:center; gap:6px; }
+  .tab { padding:10px; border-radius:8px; border:none; font-weight:800; font-size:13px; color:#d1d5db; background:transparent; display:flex; align-items:center; justify-content:center; gap:6px; cursor:pointer; }
   .tab.active { background:#854d0e; color:#fff; border:1px solid var(--gold); }
   .pill { background:#15803d; color:#fff; padding:2px 7px; border-radius:10px; font-size:11px; }
   .wrap { padding:12px; max-width:600px; margin:auto; }
   .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:14px; }
   .btn-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px; }
-  .btn { padding:11px; border-radius:10px; border:1px solid #374151; font-weight:800; font-size:12px; color:#fff; background:#262c28; }
+  .btn { padding:11px; border-radius:10px; border:1px solid #374151; font-weight:800; font-size:12px; color:#fff; background:#262c28; cursor:pointer; }
   .btn-g { background:#0f4c2e; border-color:#22c55e; }
   .btn-y { background:#78350f; border-color:var(--gold); color:#fef3c7; }
   .btn-r { background:#451a1a; border-color:#ef4444; color:#fca5a5; }
   .btn-sub { width:100%; padding:14px; background:#0f5132; border:1px solid #34d399; font-size:15px; margin-top:12px; }
-  #map { height:300px; width:100%; border-radius:10px; border:1px solid var(--gold); }
+  #map { height:310px; width:100%; border-radius:10px; border:1px solid var(--gold); background:#0b1f15; }
   .hint { background:#092c1b; color:#fde047; font-size:11px; padding:6px; border-radius:8px; margin-top:8px; text-align:center; font-weight:700; }
   .grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
   .box { background:#141816; border:1px solid #2a322d; border-radius:10px; padding:10px; text-align:center; }
@@ -63,7 +65,7 @@
     <div style="font-size:16px;font-weight:800">الرفع المساحي الميداني المباشر (GPS / GIS) 🛰️</div>
     <div style="font-size:12px;color:#9ca3af;margin:6px 0 12px">حدّد نقاط الأرض على الخريطة أو التقط إحداثياتك الحالية؛ يحسب النظام الحدود والأبعاد والمساحة تلقائياً.</div>
     <div class="btn-row">
-      <button class="btn btn-g" onclick="map.locate({setView:true,maxZoom:18})">🎯 التقاط إحداثياتي الحالية</button>
+      <button class="btn btn-g" onclick="loc()">🎯 التقاط إحداثياتي الحالية</button>
       <button class="btn" onclick="sim()">⚡ محاكاة رفع ميداني سريع</button>
     </div>
     <div class="btn-row" style="grid-template-columns:1fr 1fr 1fr">
@@ -72,7 +74,7 @@
       <button class="btn btn-r" onclick="clr()">🗑️ مسح</button>
     </div>
     <div id="map"></div>
-    <div id="st" class="hint">انقر على الخريطة لتحديد أركان قطعة الأرض (0 نقاط)</div>
+    <div id="st" class="hint">انقر على الخريطة الفضائية لتحديد أركان قطعة الأرض (0 نقاط)</div>
     <div class="grid">
       <div class="box"><div class="lbl">إحداثي المركز (Lat)</div><div id="vLat" class="val">-</div></div>
       <div class="box"><div class="lbl">إحداثي المركز (Lng)</div><div id="vLng" class="val">-</div></div>
@@ -86,7 +88,6 @@
       <div class="box"><div class="lbl">الحد الغربي</div><div id="vW" class="val">-</div></div>
     </div>
   </div>
-
   <div class="card">
     <div style="font-size:16px;font-weight:800">📨 بيانات الإرسال للديوان العام</div>
     <label>مجلس المدينة / المركز التابع له المشرف *</label>
@@ -96,7 +97,6 @@
     <label>اسم المشرف الفني *</label><input id="iEng" value="م. أحمد محمود السيد">
     <label>رقم الملف / القطعة *</label><input id="iFile" placeholder="مثال: تصالح-418 / حوض 12">
     <label>وصف الموقع والملاحظات الميدانية</label><textarea id="iNote" rows="2" placeholder="اكتب وصفاً موجزاً لحالة العقار..."></textarea>
-    <label>توثيق بصري من الموقع (اختياري)</label><input type="file" accept="image/*">
     <button class="btn btn-sub" onclick="sub()">🚀 إرسال فوري للديوان العام</button>
   </div>
 </div>
@@ -115,3 +115,97 @@
     <label>تصفية حسب الإدارة المختصة:</label>
     <select id="fSys" onchange="rnd()"><option value="ALL">جميع المنظومات الخمس (الكل)</option><option value="التصالح">1. منظومة التصالح في مخالفات البناء</option><option value="المتغيرات">2. منظومة المتغيرات المكانية</option><option value="أملاك">3. منظومة أملاك الدولة</option><option value="الخريطة">4. منظومة الخريطة التفاعلية</option><option value="التخطيط">5. منظومة التخطيط العمراني</option></select>
     <label>تصفية حسب مجلس المدينة:</label>
+    <select id="fCity" onchange="rnd()"><option value="ALL">جميع مجالس مدن محافظة الشرقية</option><option value="الزقازيق">مجلس مدينة الزقازيق</option><option value="بلبيس">مجلس مدينة بلبيس</option><option value="فاقوس">مجلس مدينة فاقوس</option><option value="منيا القمح">مجلس مدينة منيا القمح</option></select>
+    <table><thead><tr><th>الرقم المرجعي</th><th>مجلس المدينة</th><th>الإدارة المختصة</th></tr></thead><tbody id="tb"></tbody></table>
+  </div>
+</div>
+
+<div id="mod" class="modal"><div class="m-box"><div style="background:#092c1b;padding:14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--gold)"><div><div style="font-weight:900">🏛️ محافظة الشرقية — الديوان العام</div><div style="font-size:11px;color:#d1d5db">تقرير رفع مساحي رقمي موثق عبر منظومة «ميدان»</div></div><button class="btn" onclick="document.getElementById('mod').style.display='none'">✕</button></div><div id="mBody" style="padding:14px"></div></div></div>
+
+<script>
+let sat=true, map=null, sL=null, oL=null, pts=[], mks=[], poly=null;
+let cur={lat:'30.58770',lng:'31.50200',area:0,q:0,s:0,n:'-',so:'-',e:'-',w:'-'};
+
+function initMap(){
+  if(typeof L==='undefined'){setTimeout(initMap,300);return;}
+  sL=L.tileLayer('https://server.arcgisonline.'+'com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:20});
+  oL=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19});
+  map=L.map('map',{layers:[sL]}).setView([30.5877,31.5020],17);
+  poly=L.polygon([],{color:'#fbbf24',fillColor:'#f59e0b',fillOpacity:0.35,weight:3}).addTo(map);
+  map.on('click',e=>{
+    pts.push(e.latlng);
+    mks.push(L.circleMarker(e.latlng,{radius:6,color:'#0b3b24',fillColor:'#fbbf24',fillOpacity:1}).addTo(map));
+    poly.setLatLngs(pts);
+    upd();
+  });
+  map.on('locationfound',e=>{L.marker(e.latlng).addTo(map);});
+}
+initMap();
+
+function loc(){if(map)map.locate({setView:true,maxZoom:18});}
+function togSat(){if(!map)return;if(sat){map.removeLayer(sL);oL.addTo(map)}else{map.removeLayer(oL);sL.addTo(map)}sat=!sat;}
+function upd(){
+  document.getElementById('st').innerText='انقر على الخريطة الفضائية لتحديد أركان قطعة الأرض ('+pts.length+' نقاط)';
+  if(!pts.length)return;
+  let la=0,ln=0,ar=0; pts.forEach(p=>{la+=p.lat;ln+=p.lng});
+  if(pts.length>=3){for(let i=0;i<pts.length;i++){let j=(i+1)%pts.length;ar+=(pts[i].lng*111320*Math.cos(pts[i].lat*Math.PI/180)*pts[j].lat*110540)-(pts[j].lng*111320*Math.cos(pts[j].lat*Math.PI/180)*pts[i].lat*110540)}ar=Math.round(Math.abs(ar/2))}
+  let q=Math.floor(ar/175),s=Math.round((ar%175)/7.29);
+  let d1=pts.length>1?map.distance(pts[0],pts[1]).toFixed(1)+' م':'-';
+  let d2=pts.length>2?map.distance(pts[1],pts[2]).toFixed(1)+' م':d1;
+  let d3=pts.length>3?map.distance(pts[2],pts[3]).toFixed(1)+' م':d1;
+  let d4=pts.length>3?map.distance(pts[3],pts[0]).toFixed(1)+' م':d2;
+  cur={lat:(la/pts.length).toFixed(5),lng:(ln/pts.length).toFixed(5),area:ar,q:q,s:s,n:d1,so:d3,e:d2,w:d4};
+  document.getElementById('vLat').innerText=cur.lat; document.getElementById('vLng').innerText=cur.lng;
+  document.getElementById('vArea').innerText=ar+' م²'; document.getElementById('vFed').innerText=q+' ق / '+s+' س';
+  document.getElementById('vN').innerText=d1; document.getElementById('vS').innerText=d3;
+  document.getElementById('vE').innerText=d2; document.getElementById('vW').innerText=d4;
+}
+function clr(){
+  pts=[];mks.forEach(m=>map&&map.removeLayer(m));mks=[];if(poly)poly.setLatLngs([]);
+  ['vLat','vLng','vN','vS','vE','vW'].forEach(i=>document.getElementById(i).innerText='-');
+  document.getElementById('vArea').innerText='0 م²';document.getElementById('vFed').innerText='0 ق / 0 س';
+  document.getElementById('st').innerText='انقر على الخريطة الفضائية لتحديد أركان قطعة الأرض (0 نقاط)';
+}
+function sim(){
+  if(!map)return; clr(); const c=map.getCenter();
+  [L.latLng(c.lat+.00018,c.lng-.00018),L.latLng(c.lat+.00018,c.lng+.00018),L.latLng(c.lat-.00018,c.lng+.00018),L.latLng(c.lat-.00018,c.lng-.00018)].forEach(p=>{
+    pts.push(p);mks.push(L.circleMarker(p,{radius:6,color:'#0b3b24',fillColor:'#fbbf24',fillOpacity:1}).addTo(map));
+  });
+  poly.setLatLngs(pts); upd();
+}
+let recs=[
+  {id:'SHQ-2026-1041',city:'مجلس مدينة الزقازيق',sys:'1. منظومة التصالح في مخالفات البناء',eng:'م. أحمد محمود السيد',file:'تصالح-418 / حوض 12',notes:'عقار سكني 4 أدوار داخل الحيز',lat:'30.58770',lng:'31.50200',area:420,q:2,s:9,n:'20.5 م',so:'20.5 م',e:'20.5 م',w:'20.5 م'},
+  {id:'SHQ-2026-1042',city:'مجلس مدينة بلبيس',sys:'2. منظومة المتغيرات المكانية',eng:'م. سارة عبد الرحمن',file:'متغير-902 / عزبة السادات',notes:'رصد سور حديث خارج الكتلة',lat:'30.41890',lng:'31.56210',area:650,q:3,s:17,n:'25.0 م',so:'25.0 م',e:'26.0 م',w:'26.0 م'},
+  {id:'SHQ-2026-1043',city:'مجلس مدينة فاقوس',sys:'3. منظومة أملاك الدولة',eng:'م. محمود إبراهيم',file:'تقنين-114 / كفر البلاسي',notes:'أرض فضاء أملاك دولة للتقنين',lat:'30.72910',lng:'31.79120',area:1100,q:6,s:7,n:'33.0 م',so:'33.0 م',e:'33.3 م',w:'33.3 م'},
+  {id:'SHQ-2026-1044',city:'مجلس مدينة منيا القمح',sys:'5. منظومة التخطيط العمراني',eng:'م. هبة الله محمد',file:'تخطيط-57 / عزبة النخل',notes:'حصر كتلة عمرانية متاخمة للحيز المعتمد',lat:'30.51440',lng:'31.34860',area:1495,q:8,s:13,n:'38.4 م',so:'38.4 م',e:'38.9 م',w:'38.9 م'}
+];
+function sub(){
+  const r={id:'SHQ-2026-'+(1041+recs.length),city:document.getElementById('iCity').value,sys:document.getElementById('iSys').value,eng:document.getElementById('iEng').value,file:document.getElementById('iFile').value||'ملف جديد',notes:document.getElementById('iNote').value||'رفع مساحي موثق',lat:cur.lat,lng:cur.lng,area:cur.area,q:cur.q,s:cur.s,n:cur.n,so:cur.so,e:cur.e,w:cur.w};
+  recs.unshift(r);document.getElementById('cnt').innerText=recs.length;document.getElementById('kTot').innerText=recs.length;
+  alert('✅ تم الإرسال للديوان العام: '+r.id);tab('o');
+}
+function tab(t){
+  document.getElementById('vF').classList.toggle('hidden',t!=='f');
+  document.getElementById('vO').classList.toggle('hidden',t!=='o');
+  document.getElementById('tF').classList.toggle('active',t==='f');
+  document.getElementById('tO').classList.toggle('active',t==='o');
+  if(t==='f'&&map)setTimeout(()=>map.invalidateSize(),200); else rnd();
+}
+function rnd(){
+  const fs=document.getElementById('fSys').value,fc=document.getElementById('fCity').value,tb=document.getElementById('tb');tb.innerHTML='';
+  recs.filter(r=>(fs==='ALL'||r.sys.includes(fs))&&(fc==='ALL'||r.city.includes(fc))).forEach(r=>{
+    const tr=document.createElement('tr');tr.innerHTML='<td style="color:#34d399">'+r.id+'</td><td>'+r.city+'</td><td>'+r.sys+'</td>';
+    tr.onclick=()=>rep(r);tb.appendChild(tr);
+  });
+}
+let mm=null;
+function rep(r){
+  document.getElementById('mod').style.display='block';
+  const txt='محافظة الشرقية - تقرير ميدان المعتمد\nالرقم المرجعي: '+r.id+'\nالجهة: '+r.city+'\nالمنظومة: '+r.sys+'\nالمساحة: '+r.area+' م²\nالحدود: بحري '+r.n+' | قبلي '+r.so+' | شرقي '+r.e+' | غربي '+r.w;
+  document.getElementById('mBody').innerHTML='<div class="box" style="text-align:right;margin-bottom:8px"><div class="lbl">الرقم المرجعي:</div><div style="font-size:18px;font-weight:900">'+r.id+'</div><div class="lbl">الجهة:</div><div style="color:#34d399">'+r.city+'</div><div class="lbl">المشرف الفني:</div><div>'+r.eng+'</div><div class="lbl">ملاحظات:</div><div style="font-size:12px">'+r.notes+'</div></div><div id="mmap" style="height:190px;border-radius:10px;margin:8px 0"></div><div class="card" style="background:#0d261a;border-color:var(--gold)"><div style="color:#fbbf24;font-weight:900">المساحة المعتمدة: '+r.area+' م² ('+r.q+' قيراط و '+r.s+' سهم)</div><div class="grid"><div class="box"><div class="lbl">الحد البحري</div><div class="val">'+r.n+'</div></div><div class="box"><div class="lbl">الحد القبلي</div><div class="val">'+r.so+'</div></div><div class="box"><div class="lbl">الحد الشرقي</div><div class="val">'+r.e+'</div></div><div class="box"><div class="lbl">الحد الغربي</div><div class="val">'+r.w+'</div></div></div></div><button class="btn btn-y" style="width:100%" onclick="AndroidApp.shareReport(`'+txt+'`)">🖨️ تصدير تقرير رسمي / طباعة</button>';
+  setTimeout(()=>{if(mm)mm.remove();const la=parseFloat(r.lat)||30.5877,ln=parseFloat(r.lng)||31.502;mm=L.map('mmap').setView([la,ln],17);sL.addTo(mm);L.polygon([[la+.00018,ln-.00018],[la+.00018,ln+.00018],[la-.00018,ln+.00018],[la-.00018,ln-.00018]],{color:'#fbbf24',fillOpacity:0.4}).addTo(mm);},200);
+}
+rnd();
+</script>
+</body>
+</html>
